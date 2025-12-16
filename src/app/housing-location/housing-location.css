@@ -1,0 +1,59 @@
+.results {
+  display: grid; /* Makes it a grid container */
+  grid-template-columns: repeat(3, 1fr); /* Defines the 3-column layout */
+  gap: 20px;
+  padding: 20px;
+}
+.listing {
+  background: var(--accent-color);
+  border-radius: 15px;
+  padding: 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+}
+
+.listing-photo {
+  /* Keep image dimensions */
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.listing-heading {
+  color: var(--primary-color);
+  /* Adjusted padding for better fit */
+  padding: 10px 15px 0 15px;
+  /* Make the heading bold */
+  font-weight: 700;
+}
+
+.listing-location {
+  color: var(--primary-color);
+  /* Adjusted padding for better fit */
+  padding: 5px 15px 15px 15px;
+  /* Decrease font size slightly */
+  font-size: 0.9em;
+}
+
+/* Remove or update the location pin icon */
+.listing-location::before {
+  /* The image shows a small dot or nothing, so let's remove the SVG */
+  content: "";
+  /* If you want a small dot (•): content: "\2022\00a0"; */
+}
+
+/* Remove the `section.listing a` rules entirely if they are no longer needed
+   as the entire .listing block is now the link/card. */
+section.listing a {
+  /* These styles are likely obsolete in the grid card design */
+  padding-left: 0;
+  text-decoration: none;
+  color: inherit;
+}
+section.listing a::after {
+  /* This arrow is not in the new design */
+  content: none;
+}
